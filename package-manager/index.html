@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck needs three packages
+  5. Card 2        Package manager = a tool for managing packages
+  6. Card 3        What can it do?
+  7. Card 4        Which tools do programmers use?
+  8. Card 5        Can a package manager update packages?
+  9. Card 6        Package manager = a tool for managing packages
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a package manager? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a package manager?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="cross" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ff4438"/><path d="M34 34L66 66M66 34L34 66" stroke="#fff" stroke-width="12" stroke-linecap="round"/></symbol>
+    <symbol id="laptop" viewBox="0 0 100 100"><path d="M22 14H78Q86 14 86 22V72H14V22Q14 14 22 14Z" fill="#fff"/><rect x="20" y="20" width="60" height="46" rx="3" fill="#24262d"/><path d="M2 72H98V76Q98 86 88 86H12Q2 86 2 76Z" fill="#b9bcc4"/><path d="M2 78H98Q97 86 88 86H12Q3 86 2 78Z" fill="#000" opacity=".17"/><path d="M40 72H60V73Q60 77 56 77H44Q40 77 40 73Z" fill="#7d8798"/></symbol>
+    <symbol id="package" viewBox="0 0 100 100"><path d="M50 6L92 26V74L50 94L8 74V26Z" fill="#cf8a48"/><path d="M50 46L92 26V74L50 94Z" fill="#000" opacity=".17"/><path d="M8 26L50 6L92 26L50 46Z" fill="#eab474"/><path d="M25 18L67 38V55L58 51V43L17 22Z" fill="#fff"/></symbol>
+    <symbol id="truck" viewBox="0 0 100 100"><path d="M64 34H80Q85 34 88 39L96 54V78H64Z" fill="#ff4438"/><path d="M71 41H79Q82 41 84 44L89 54H71Z" fill="#3fd8ff"/><path d="M64 69H96V78H64Z" fill="#000" opacity=".17"/><path d="M90 61H96V67H90Z" fill="#ffd91a"/><path d="M58 40V64" stroke="#7d8798" stroke-width="5" stroke-linecap="round"/><rect x="2" y="62" width="62" height="9" rx="3" fill="#b9bcc4"/><path d="M8 71H66V78H8Z" fill="#7d8798"/><circle cx="20" cy="80" r="11" fill="#24262d"/><circle cx="20" cy="80" r="5" fill="#fff"/><circle cx="80" cy="80" r="11" fill="#24262d"/><circle cx="80" cy="80" r="5" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a package manager?">
+
+  <section id="card-1">
+    <h1>The duck needs three packages</h1>
+    <svg class="scene" viewBox="0 0 400 155" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="119" y="-15" width="165" height="165"/></g>
+    </svg>
+    <div class="things">
+      <button class="thing" aria-label="Box 1" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 35L50 21L92 35L50 58Z" fill="#61341b"/><path d="M8 35L50 54L92 35V76L50 94L8 76Z" fill="#cf8a48"/><path d="M50 54L92 35V76L50 94Z" opacity=".17"/><path d="M8 35L1 51L40 70L50 54L60 70L99 51L92 35L50 54Z" fill="#eab474"/></svg><b>Charts</b></button>
+      <button class="thing" aria-label="Box 2" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 35L50 21L92 35L50 58Z" fill="#61341b"/><path d="M8 35L50 54L92 35V76L50 94L8 76Z" fill="#cf8a48"/><path d="M50 54L92 35V76L50 94Z" opacity=".17"/><path d="M8 35L1 51L40 70L50 54L60 70L99 51L92 35L50 54Z" fill="#eab474"/></svg><b>Dates</b></button>
+      <button class="thing" aria-label="Box 3" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 35L50 21L92 35L50 58Z" fill="#61341b"/><path d="M8 35L50 54L92 35V76L50 94L8 76Z" fill="#cf8a48"/><path d="M50 54L92 35V76L50 94Z" opacity=".17"/><path d="M8 35L1 51L40 70L50 54L60 70L99 51L92 35L50 54Z" fill="#eab474"/></svg><b>Images</b></button>
+    </div>
+    <p aria-live="polite">Tap each box</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Package manager = a tool for managing packages</h2>
+    <svg class="scene" viewBox="0 0 400 280" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="8" y="3" width="200" height="200"/></g></g><use href="#laptop" x="200" y="57" width="204" height="204"/><g class="after deliver"><use href="#truck" x="0" y="49" width="202" height="202"/><g class="load load0"><use href="#package" x="245" y="135" width="39" height="39"/></g><g class="load load1"><use href="#package" x="283" y="135" width="39" height="39"/></g><g class="load load2"><use href="#package" x="321" y="135" width="39" height="39"/></g></g><text class="number-word" style="fill:var(--accent)" x="303" y="267" font-size="36">Project</text>
+    </svg>
+    <button class="action-btn">Install</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>What can it do?</h2>
+    <div class="big-paper">
+      <button class="paper-line" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#truck" x="0" y="0" width="100" height="100"/></svg><b>Install</b></button>
+      <button class="paper-line" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#package" x="0" y="0" width="100" height="100"/></svg><b>Update</b></button>
+      <button class="paper-line" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#cross" x="0" y="0" width="100" height="100"/></svg><b>Remove</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 198" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#duck" x="100" y="-12" width="200" height="200"/></g></g><g class="option o0"><g class="deliver"><use href="#package" x="144" y="4" width="148" height="148"/><rect x="158" y="149" width="120" height="44" rx="14" fill="var(--accent)"/><text class="number-word" style="fill:#111" x="218" y="182" font-size="31">v1</text></g></g><g class="option o1"><use href="#package" x="144" y="4" width="148" height="148"/><g class="old"><rect x="158" y="149" width="120" height="44" rx="14" fill="var(--accent)"/><text class="number-word" style="fill:#111" x="218" y="182" font-size="31">v1</text></g><g class="result"><rect x="158" y="149" width="120" height="44" rx="14" fill="var(--accent)"/><text class="number-word" style="fill:#111" x="218" y="182" font-size="31">v2</text></g></g><g class="option o2"><g class="leave"><use href="#package" x="144" y="4" width="148" height="148"/></g><use href="#laptop" x="113" y="-13" width="174" height="174"/><text class="number-word" style="fill:var(--accent)" x="200" y="187" font-size="39">Removed</text></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Which tools do programmers use?</h2>
+    <svg class="scene" viewBox="0 0 400 224" aria-hidden="true">
+      <use href="#truck" x="10" y="0" width="222" height="222"/><g class="idle"><g class="hopper"><use href="#duck" x="219" y="8" width="183" height="183"/></g></g><g class="option o0"><g class="deliver"><use href="#package" x="266" y="4" width="128" height="128"/></g><text class="number-word" style="fill:var(--accent)" x="330" y="173" font-size="29">JavaScript</text></g><g class="option o1"><g class="deliver"><use href="#package" x="266" y="4" width="128" height="128"/></g><text class="number-word" style="fill:var(--accent)" x="330" y="173" font-size="29">Python</text></g><g class="option o2"><g class="deliver"><use href="#package" x="266" y="4" width="128" height="128"/></g><text class="number-word" style="fill:var(--accent)" x="330" y="173" font-size="29">Rust</text></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">npm</button>
+      <button data-side="1" aria-pressed="false">pip</button>
+      <button data-side="2" aria-pressed="false">Cargo</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Can a package manager update packages?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#truck" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#package" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#cross" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="right-answer" data-feedback="Right! It can install newer versions.">Yes</button>
+      <button id="wrong-answer" data-feedback="Nope. Updates are part of its job.">No</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#truck" x="166" y="277" width="64" height="64"/>
+    </svg>
+    <h2>Package manager = a tool for managing packages</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../build/index.html">Next: What is a build?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

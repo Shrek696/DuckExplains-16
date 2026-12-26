@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck is building an app
+  5. Card 2        Dependency = something your project needs
+  6. Card 3        What could an app need?
+  7. Card 4        Build it or reuse it?
+  8. Card 5        What if a required dependency is missing?
+  9. Card 6        Dependency = something your project needs
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a dependency? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a dependency?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="calendar" viewBox="0 0 100 100"><rect x="6" y="14" width="88" height="80" rx="12" fill="#fff"/><path d="M6 38V26Q6 14 18 14H82Q94 14 94 26V38Z" fill="#ff4438"/><path d="M6 82Q50 90 94 82Q94 94 82 94H18Q6 94 6 82Z" fill="#000" opacity=".17"/><path d="M28 6V22M72 6V22" stroke="#b9bcc4" stroke-width="8" stroke-linecap="round"/><path d="M20 48H32V58H20ZM44 48H56V58H44ZM68 48H80V58H68ZM20 67H32V77H20ZM68 67H80V77H68Z" fill="#b9bcc4"/><rect x="41" y="63" width="18" height="18" rx="5" fill="var(--accent)"/></symbol>
+    <symbol id="chart" viewBox="0 0 100 100"><rect x="4" y="8" width="92" height="84" rx="10" fill="#fff"/><path d="M17 20V80H85" fill="none" stroke="#b9bcc4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 77V56" stroke="#ffcf5c" stroke-width="13"/><path d="M52 77V42" stroke="#3f8cff" stroke-width="13"/><path d="M71 77V24" stroke="#4fdc6b" stroke-width="13"/></symbol>
+    <symbol id="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#4fdc6b"/><path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="code" viewBox="0 0 100 100"><rect x="4" y="12" width="92" height="76" rx="12" fill="#3f8cff"/><path d="M4 32V24Q4 12 16 12H84Q96 12 96 24V32Z" fill="#fff" opacity=".45"/><path d="M34 46L20 60L34 74M66 46L80 60L66 74M55 43L45 77" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="picture" viewBox="0 0 100 100"><rect x="4" y="12" width="92" height="76" rx="12" fill="#fff"/><rect x="13" y="21" width="74" height="58" rx="5" fill="#3fd8ff"/><circle cx="68" cy="37" r="9" fill="#ffd91a"/><path d="M13 74L37 42L56 66L66 55L87 76Q86 79 82 79H18Q13 79 13 74Z" fill="#ff3d7f"/></symbol>
+    <symbol id="piece" viewBox="0 0 100 100"><path d="M50 50L67 50C70 50 70 52.5 68.5 54.5C65 59 67 64 72 64C77 64 79 59 75.5 54.5C74 52.5 74 50 77 50L94 50V86Q94 94 86 94H50L50 77C50 74 47.5 74 45.5 75.5C41 79 36 77 36 72C36 67 41 65 45.5 68.5C47.5 70 50 70 50 67L50 50Z" fill="var(--accent)" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/><path d="M51 82H93V86Q93 93 86 93H51Z" fill="#000" opacity=".17"/><path d="M86 57H82" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="puzzle" viewBox="0 0 100 100"><path d="M50 50L67 50C70 50 70 52.5 68.5 54.5C65 59 67 64 72 64C77 64 79 59 75.5 54.5C74 52.5 74 50 77 50L94 50V86Q94 94 86 94H50L50 77C50 74 47.5 74 45.5 75.5C41 79 36 77 36 72C36 67 41 65 45.5 68.5C47.5 70 50 70 50 67L50 50Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 3" opacity=".4"/><path d="M50 6H86Q94 6 94 14V50L77 50C74 50 74 52.5 75.5 54.5C79 59 77 64 72 64C67 64 65 59 68.5 54.5C70 52.5 70 50 67 50L50 50L50 33C50 30 52.5 30 54.5 31.5C59 35 64 33 64 28C64 23 59 21 54.5 24.5C52.5 26 50 26 50 23L50 6Z" fill="#ffd91a" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/><path d="M6 50L23 50C26 50 26 52.5 24.5 54.5C21 59 23 64 28 64C33 64 35 59 31.5 54.5C30 52.5 30 50 33 50L50 50L50 67C50 70 47.5 70 45.5 68.5C41 65 36 67 36 72C36 77 41 79 45.5 75.5C47.5 74 50 74 50 77L50 94H14Q6 94 6 86Z" fill="#ff3d7f" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/><path d="M50 6L50 23C50 26 52.5 26 54.5 24.5C59 21 64 23 64 28C64 33 59 35 54.5 31.5C52.5 30 50 30 50 33L50 50L33 50C30 50 30 52.5 31.5 54.5C35 59 33 64 28 64C23 64 21 59 24.5 54.5C26 52.5 26 50 23 50L6 50V14Q6 6 14 6Z" fill="#3f8cff" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/><path d="M7 82H49V93H14Q7 93 7 86Z" fill="#000" opacity=".17"/><path d="M13 22V17Q13 13 17 13H26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="tile" viewBox="0 0 100 100"><path d="M14 28L37.2 28C41.3 28 41.3 24.6 39.2 21.9C34.5 15.7 37.2 8.9 44 8.9C50.8 8.9 53.5 15.7 48.8 21.9C46.7 24.6 46.7 28 50.8 28L74 28L74 51.2C74 55.3 77.4 55.3 80.1 53.2C86.3 48.5 93.1 51.2 93.1 58C93.1 64.8 86.3 67.5 80.1 62.8C77.4 60.7 74 60.7 74 64.8L74 88H14L14 64.8C14 60.7 17.4 60.7 20.1 62.8C26.3 67.5 33.1 64.8 33.1 58C33.1 51.2 26.3 48.5 20.1 53.2C17.4 55.3 14 55.3 14 51.2L14 28Z" fill="var(--accent)" stroke="#0b0d14" stroke-width="2" stroke-linejoin="round"/><path d="M15 76H73V87H15Z" fill="#000" opacity=".17"/><path d="M22 42V36H30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a dependency?">
+
+  <section id="card-1">
+    <h1>The duck is building an app</h1>
+    <button class="scene-button" aria-label="Tap the gap">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="confused"><g class="hopper"><use href="#duck" x="-7" y="45" width="190" height="190"/></g></g><g class="after appear"><text class="number-word" style="fill:var(--accent)" x="95" y="55" font-size="66">?</text></g><use href="#puzzle" x="166" y="14" width="230" height="230"/><g class="before"><text class="number-word" style="fill:var(--accent)" x="333" y="205" font-size="58">?</text></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the gap</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Dependency = something your project needs</h2>
+    <svg class="scene" viewBox="0 0 400 280" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-7" y="62" width="185" height="185"/></g><use href="#puzzle" x="166" y="14" width="230" height="230"/><g class="piece"><use href="#piece" x="166" y="14" width="230" height="230"/></g><g class="after result"><use href="#check" x="326" y="190" width="76" height="76"/></g>
+    </svg>
+    <button class="action-btn">Add piece</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>What could an app need?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#chart" x="0" y="0" width="100" height="100"/></svg><b>Charts</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#picture" x="0" y="0" width="100" height="100"/></svg><b>Images</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#calendar" x="0" y="0" width="100" height="100"/></svg><b>Dates</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 235" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#duck" x="101" y="2" width="200" height="200"/></g></g><g class="item"><use href="#tile" x="0" y="42" width="138" height="138"/><use href="#chart" x="27" y="88" width="68" height="68"/></g><g class="item"><use href="#tile" x="132" y="42" width="138" height="138"/><use href="#picture" x="159" y="88" width="68" height="68"/></g><g class="item"><use href="#tile" x="264" y="42" width="138" height="138"/><use href="#calendar" x="291" y="88" width="68" height="68"/></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Build it or reuse it?</h2>
+    <svg class="scene" viewBox="0 0 400 224" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="3" y="14" width="190" height="190"/></g><g class="idle"><use href="#code" x="205" y="18" width="170" height="170"/></g><g class="option o0"><g class="grow"><use href="#chart" x="211" y="16" width="164" height="164"/></g><use href="#code" x="156" y="143" width="76" height="76"/></g><g class="option o1"><g class="deliver"><use href="#chart" x="211" y="16" width="164" height="164"/></g><rect x="169" y="179" width="190" height="44" rx="14" fill="var(--accent)"/><text class="number-word" style="fill:#111" x="264" y="212" font-size="31">Chart library</text></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Build</button>
+      <button data-side="1" aria-pressed="false">Reuse</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>What if a required dependency is missing?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#chart" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#picture" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#calendar" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer" data-feedback="Right! An important piece is missing.">App may fail</button>
+      <button id="wrong-answer" data-feedback="Nope. Required pieces matter.">Everything works</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#puzzle" x="166" y="277" width="64" height="64"/><use href="#piece" x="166" y="277" width="64" height="64"/>
+    </svg>
+    <h2>Dependency = something your project needs</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../package-manager/index.html">Next: What is a package manager?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
