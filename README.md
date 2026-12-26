@@ -114,6 +114,7 @@ Nothing is installed on your device.
 - [Part 15](https://shrek696.github.io/DuckExplains-15/): programming languages,
   source code, compilers, interpreters and machine code
 - [Part 17](https://shrek696.github.io/DuckExplains-17/): how websites talk to servers
+- [Part 18](https://shrek696.github.io/DuckExplains-18/): how databases work
 
 ---
 
